@@ -128,9 +128,9 @@ defmodule ExSDP.Media do
         end
       end)
 
-    with {:ok, media} <- result do
+    with {:ok, %__MODULE__{attributes: attributes} = media} <- result do
       rest = if rest == [], do: [""], else: rest
-      {:ok, {rest, finalize_optional_parsing(media)}}
+      {:ok, {rest, %__MODULE__{media | attributes: Enum.reverse(attributes)}}}
     end
   end
 
@@ -192,10 +192,6 @@ defmodule ExSDP.Media do
         acc
     end)
     ~> struct(__MODULE__, &1)
-  end
-
-  defp finalize_optional_parsing(%__MODULE__{attributes: attrs} = media) do
-    %__MODULE__{media | attributes: Enum.reverse(attrs)}
   end
 
   defp parse_type(type) when type in ["audio", "video", "text", "application", "message"],
