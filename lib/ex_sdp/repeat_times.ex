@@ -89,6 +89,7 @@ defmodule ExSDP.RepeatTimes do
     case Integer.parse(offset) do
       {offset, ""} when offset >= 0 -> process_offsets(rest, [offset | acc])
       {__error, _reason} -> {:error, {:invalid_offset, offset}}
+      :error -> {:error, {:invalid_offset, offset}}
     end
   end
 

@@ -44,6 +44,7 @@ defmodule ExSDP.RepeatTimesTest do
 
     test "return an error if offset is not valid" do
       assert {:error, {:invalid_offset, "64er"}} == RepeatTimes.parse("600 600 64er")
+      assert {:error, {:invalid_offset, "abc"}} == RepeatTimes.parse("600 600 abc")
     end
 
     test "returns an error if either duration or interval is not a number" do
