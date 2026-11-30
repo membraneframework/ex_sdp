@@ -128,9 +128,10 @@ defmodule ExSDP.Media do
         end
       end)
 
-    with {:ok, %__MODULE__{attributes: attributes} = media} <- result do
+    with {:ok, media} <- result do
       rest = if rest == [], do: [""], else: rest
-      {:ok, {rest, %__MODULE__{media | attributes: Enum.reverse(attributes)}}}
+      media = %{media | attributes: Enum.reverse(media.attributes)}
+      {:ok, {rest, media}}
     end
   end
 
