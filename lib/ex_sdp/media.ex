@@ -216,6 +216,7 @@ defmodule ExSDP.Media do
       Enum.all?(parsed, &match?({_payload_type, ""}, &1)) ->
         {:ok, Enum.map(parsed, fn {payload_type, ""} -> payload_type end)}
 
+      # RTP/AVP/TCP is not a registered SDP protocol, so its formats don't have to be payload types
       Keyword.get(opts, :lenient, false) or proto == "RTP/AVP/TCP" ->
         Logger.warning(
           "SDP media formats #{inspect(fmt)} are not RTP payload types, keeping them as they are"
