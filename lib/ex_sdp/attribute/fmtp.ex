@@ -611,6 +611,7 @@ defimpl String.Chars, for: ExSDP.Attribute.FMTP do
         Serializer.maybe_serialize("constantduration", fmtp.constantduration),
         Serializer.maybe_serialize("maxdisplacement", fmtp.maxdisplacement)
       ]
+      |> Enum.concat(fmtp.unknown)
       |> Enum.filter(fn param -> param != "" end)
       |> Enum.join(";")
 

@@ -393,6 +393,13 @@ defmodule ExSDP.Attribute.FMTPTest do
       assert "#{fmtp}" == expected
     end
 
+    test "serializes unknown parameters as they were written" do
+      {:ok, fmtp} = FMTP.parse("97 packetization-mode=1;mode=20;X-Custom=AbC")
+
+      assert %FMTP{unknown: ["mode=20", "X-Custom=AbC"]} = fmtp
+      assert "#{fmtp}" == "fmtp:97 packetization-mode=1;mode=20;X-Custom=AbC"
+    end
+
     test "serializes tx-mode only when set" do
       base = %FMTP{pt: 98, profile_id: 1, tier_flag: false, level_id: 153}
 
