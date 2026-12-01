@@ -88,7 +88,8 @@ defmodule ExSDP.RepeatTimes do
   defp process_offsets([offset | rest], acc) do
     case Integer.parse(offset) do
       {offset, ""} when offset >= 0 -> process_offsets(rest, [offset | acc])
-      {__error, _reason} -> {:error, {:invalid_offset, offset}}
+      {_number, _remainder} -> {:error, {:invalid_offset, offset}}
+      :error -> {:error, {:invalid_offset, offset}}
     end
   end
 
@@ -113,6 +114,9 @@ defmodule ExSDP.RepeatTimes do
 
           {_error, invalid_unit} ->
             {:halt, {:error, {:invalid_unit, invalid_unit}}}
+
+          :error ->
+            {:halt, {:error, :malformed_repeat}}
         end
     end)
   end
