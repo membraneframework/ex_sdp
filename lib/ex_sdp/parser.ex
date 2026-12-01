@@ -210,7 +210,7 @@ defmodule ExSDP.Parser do
     Attributes:
     #{attributes}
 
-    with reason: #{reason}
+    with reason: #{inspect(reason)}
     """
   end
 
@@ -218,7 +218,7 @@ defmodule ExSDP.Parser do
     """
     An error has occurred while parsing following SDP line:
     #{line}
-    with reason: #{reason}
+    with reason: #{inspect(reason)}
     """
   end
 

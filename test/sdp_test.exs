@@ -259,7 +259,7 @@ defmodule ExSDPTest do
       a=rtpmap:99 h263-1998/90000
       c=invalid data
 
-      with reason: too_few_fields
+      with reason: :too_few_fields
       """
 
       assert_raise RuntimeError, expected_message, fn ->
@@ -277,7 +277,7 @@ defmodule ExSDPTest do
       expected = """
       An error has occurred while parsing following SDP line:
       o=jdoe 2890844526 2890842807 IN
-      with reason: too_few_fields
+      with reason: :too_few_fields
       """
 
       assert_raise RuntimeError, expected, fn ->
@@ -285,6 +285,16 @@ defmodule ExSDPTest do
         |> String.replace("\n", "\r\n")
         |> ExSDP.parse!()
       end
+    end
+
+    test "raises an error when the reason is not an atom" do
+      expected = """
+      An error has occurred while parsing following SDP line:
+      r=600 600 abc
+      with reason: {:invalid_offset, "abc"}
+      """
+
+      assert_raise RuntimeError, expected, fn -> ExSDP.parse!("r=600 600 abc") end
     end
   end
 
